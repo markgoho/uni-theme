@@ -106,6 +106,8 @@ jobs:
           # whole, and no "Duathlon (run 1." label is stripped.
           grep -q '>A U.S. savings bond</h4' public/index.html
           grep -q '>Duathlon (run 1.5 km, bike 3 km' public/index.html
+          # A footnote number after a period is no decimal.
+          grep -q '>This claim needs a citation</h3' public/index.html
           if grep -q 'data-lead="Duathlon' public/index.html; then
             echo "::error::a decimal point was read as a sentence end -- see text/lead-strip.html"
             exit 1
