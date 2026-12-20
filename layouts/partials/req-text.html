@@ -92,10 +92,13 @@
   {{ end }}
 {{ end }}
 
+{{/* Verbs are emphasized on the rendered html only (text/emphasize-
+  verbs.html), after the strip above, so the strip still sees verbatim
+  source. */}}
 {{/* data-lead keeps the stripped sentence for deep-link.ts's copy text,
   which pastes the official wording in full. */}}
 <div
   class="{{ $class }}"
   {{ with $stripped }}data-lead="{{ partial "text/plain-text.html" (dict "text" . "text_format" $textFormat) }}"{{ end }}
   {{ with $transitionKey }}style="view-transition-name: req-text-{{ . }}"{{ end }}
-  >{{ partial "text/render.html" (dict "text" $text "text_format" $textFormat) }}{{ with $list }}{{ if eq .type "ol" }}<ol class="req-text-list">{{ range .items }}<li>{{ . }}</li>{{ end }}</ol>{{ else }}<ul class="req-text-list">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ end }}</div>
+  >{{ partial "text/emphasize-verbs.html" (dict "html" (partial "text/render.html" (dict "text" $text "text_format" $textFormat))) }}{{ with $list }}{{ if eq .type "ol" }}<ol class="req-text-list">{{ range .items }}<li>{{ . }}</li>{{ end }}</ol>{{ else }}<ul class="req-text-list">{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}{{ end }}</div>

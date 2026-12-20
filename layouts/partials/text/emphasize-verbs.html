@@ -1,0 +1,43 @@
+{{/* text/emphasize-verbs.html
+
+  Wraps the action verb that opens each sentence of rendered requirement
+  text ("Explain to your counselor... Show how to...") in
+  <strong class="req-verb">, so a reader scanning the page sees what
+  each requirement asks them to do. Styling lives in standard.css
+  (.req-verb): bold at rest, --verb-accent on the hovered/focused row.
+
+  Runs on RENDERED html, after markdownify, never on source: the raw
+  text still feeds req-text.html's lead-sentence check, the .md/llms
+  outputs and copy-text, which must stay verbatim.
+
+  Only a sentence-initial, capitalized word on the curated list below
+  matches -- after the start of the text, an opening <p>/<li>, or a
+  sentence end (. ! ? : ;, optionally followed by a closing quote or
+  paren). Mid-sentence verbs ("...and explain why"), verbs behind a
+  lead-in clause ("With permission, watch...") or an adverb ("Briefly
+  explain") are left alone: matching those needs lowercase matching,
+  which turns nouns ("a list", "the plan") into false positives.
+
+  The list was curated from every sentence-initial word across the MBU
+  requirement set. Left out on purpose: "Do" (mostly the "Do the
+  following:" boilerplate, which would bold the noise, not the task),
+  and words that open sentences as nouns as often as verbs (Note, Point,
+  Fire, Water, Plant, Fish, Camp, Trail, Signs, ...).
+
+  Params (dict):
+    html - safe HTML from text/render.html
+
+  Returns: safe HTML.
+*/}}
+{{ $verbs := slice
+  "Adjust" "Arrange" "Ask" "Assume" "Attend" "Build" "Carry" "Catch" "Change" "Check" "Choose" "Classify" "Clean" "Collect" "Compare" "Complete" "Conduct" "Consider" "Construct" "Correct" "Create" "Cut"
+  "Define" "Demonstrate" "Describe" "Design" "Determine" "Develop" "Discuss" "Document" "Draw" "Earn" "Establish" "Estimate" "Evaluate" "Examine" "Explain" "Explore"
+  "Find" "Follow" "Get" "Give" "Go" "Grow" "Help" "Identify" "Include" "Install" "Interview" "Investigate" "Keep" "Label" "Launch" "Lead" "Learn" "List" "Listen" "Locate" "Look"
+  "Maintain" "Make" "Measure" "Meet" "Move" "Name" "Observe" "Obtain" "Organize" "Outline" "Paddle" "Paint" "Participate" "Perform" "Photograph" "Pick" "Place" "Plan" "Play" "Practice" "Prepare" "Present" "Produce" "Provide" "Put"
+  "Raise" "Read" "Record" "Remove" "Repair" "Repeat" "Replace" "Report" "Research" "Review" "Run" "See" "Select" "Send" "Serve" "Set" "Share" "Shoot" "Show" "Sketch" "Speak" "Spend" "Study" "Swim"
+  "Take" "Talk" "Teach" "Tell" "Test" "Tie" "Tour" "Track" "Use" "View" "Visit" "Watch" "Write"
+}}
+{{ $html := string .html }}
+{{ $pattern := printf `(^|<(?:p|li)>|[.!?:;](?:&[a-z]+;|["'”’)])?\s+)(%s)\b` (delimit $verbs "|") }}
+{{ $out := replaceRE $pattern `${1}<strong class="req-verb">${2}</strong>` $html }}
+{{ return safeHTML $out }}
