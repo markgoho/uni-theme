@@ -5,15 +5,14 @@
   section. The "html" fixture's raw <sup>/<ul> markup is exactly what a
   forgotten text_format pass would route through markdownify instead of
   safeHTML, which is what produces that HTML comment. The html node also
-  carries a chips-variant child so text/render.html's OTHER call site
-  (req-child-item.html's chips branch, not just req-text.html) has
-  coverage too.
+  carries an html child, so text_format threads through
+  req-child-item.html as well as req-card.html.
 
   $listNode/$promotedListNode cover node.list (uni-theme#22's footnote/
   list follow-up): one with a title (no promotion), one without (list
   must still render after the promoted heading -- see CONTRACT.md's
   "node.list and promotion"). req-footnotes.html at the bottom resolves
-  the #fn-1/#fn-2 links $htmlNode/$htmlChipChild's <sup> markers already
+  the #fn-1/#fn-2 links $htmlNode/$htmlChild's <sup> markers already
   point at, including a nested <ul> inside one definition.   The node dicts live in partials/fixture/requirements.html, shared with
   index.md (the Markdown twin, uni-theme#38). */}}
 {{ $fixture := partial "fixture/requirements.html" . }}
