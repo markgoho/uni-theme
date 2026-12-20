@@ -443,7 +443,29 @@ Params:
 page       - the current guide Page (resolves the "active" nav item)
 guide_nav  - [{group_title, items: [{title, url}]}, ...]
 print_page - the "print complete guide" Page, nil renders no item
+audience   - {title, note, icon} for a guide written for adults, nil for
+             a Scout's guide: heads the list and names the phone control
 ```
+
+### Audience guides
+
+A guide written for adults (mbu's counselor guides, a future leader
+guide for rank requirements) sets `audience` in its section's front
+matter, usually through `cascade` so every page has it:
+
+```yaml
+audience:
+  title: "Counselor guide"            # page-list heading; accent on the overview
+  note: "For merit badge counselors"  # second line under the heading
+  icon: users-three                   # optional, default users-three
+  tag: "For counselors"               # page-head flag on every page
+```
+
+`_default/guide.html` reads it off the page or its guide section. A
+consumer with its own guide layout does the same: pass `audience` to
+`drg/sidebar.html`, `tag` as `page-head.html`'s `flag`, and add
+`req-page--audience` to `.req-page`, which tints the page list gold
+(`.req-audience*` style the heading).
 
 ## Dark mode
 
