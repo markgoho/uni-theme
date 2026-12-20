@@ -781,7 +781,9 @@ promotion" above.
 
 `partials/text/lead-sentence.html` reduces already-resolved plain text
 (the output of `text/plain-text.html`) to its leading sentence: first
-sentence → terminal punctuation dropped → capped at 80 characters on a
+sentence (a decimal point, or the period of an initial or abbreviation
+— "U.S.", "Dr." per `text/is-abbrev.html` — ends none) → terminal
+punctuation dropped → capped at 80 characters on a
 word boundary with a trailing ellipsis. The return value is therefore
 never longer than 81 characters unless `uncapped` is set. It does not
 know about `text_format` at all — `text/heading-for.html` resolves

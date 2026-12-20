@@ -1019,6 +1019,25 @@ html:not([data-js]) .req-child:has(.req-child:focus-within) {
   }
 }
 
+/* A visible heading with a pill: as flex items, a heading long enough to
+   wrap took the row's full width and pushed the pill onto a line of its
+   own under it (archery 5 f.1, "Using a recurve bow ... ONE of the
+   following:"). Set the heading inline instead, so the pill flows on
+   right after its last word, wrapping to the next line only when that
+   line is full -- the same place it sits after a short heading. */
+.req-card__title-row:has(> .req-pill):not(:has(> .visually-hidden)),
+.req-child__title-row:has(> .req-pill):not(:has(> .visually-hidden)) {
+  display: block;
+
+  & > :is(.req-card__title, .req-child__title) {
+    display: inline;
+  }
+
+  & > .req-pill {
+    margin-inline-start: var(--space-xs);
+  }
+}
+
 .req-pill {
   display: inline-flex;
   align-items: center;
