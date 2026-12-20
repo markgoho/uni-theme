@@ -296,7 +296,7 @@ Print re-values the tokens to black on white with one dark olive (`#36502d`) for
 
 ## Layout
 
-Every page is the masthead, a full-width white page head, then content on the gray ground, then a white footer. Content sits on one page width: `--page-max` is 77.5rem, and 92rem from 87.5rem viewport width up, with a 1.5rem gutter. It is the same on every page so the masthead, title and columns do not shift between tabs. Long-form content stops at one reading width, `--read-max` (46rem): requirement tiles, the guide article, the overview column, search results, and worksheets.
+Every page is the masthead, a full-width white page head, then content on the gray ground, then a white footer. Content sits on one page width: `--page-max` is 77.5rem, and 92rem from 87.5rem viewport width up, with a 1.5rem gutter. It is the same on every page so the masthead, title and columns do not shift between tabs. Lines of running text stop at one measure, `--measure` (65ch): paragraphs, plain lists and quotes. The measure caps text, never the box that holds it: a prose page's tile (prose-page.html) runs the full page width so cards, grids and tables inside it can use the room. Columns that share the row with something else (requirement tiles, the guide article beside its page list and rail, the overview column, search results, worksheets) keep the column width `--read-max` (46rem).
 
 - **Award pages, 60rem and up:** an 18rem left rail and the reading column, 2rem apart. The rail is sticky. On the requirements page it holds the numbered jump list, then the key, count, date and official links. On the guide it holds the list of pages. The overview uses the reading column plus a 20rem aside.
 - **Guide, 87.5rem and up:** a third column (15rem to 21rem) holds a sticky panel with the current requirement's official text, which changes as the reader passes each requirement.
@@ -309,7 +309,7 @@ Other breakpoints: 40rem (tile padding and photo ratio) and 30rem (search field)
 ### Named Rules
 **The Same Head Rule.** The page head on every award page is compact and identical in shape: breadcrumb, title with an accent word, an optional flag beside the title, and tabs. Page-specific facts (count, date, official links, the description) go in the body or the left rail, never in the head.
 
-**The One Measure Rule.** One reading-column width (`--read-max`) on every page and one page width (`--page-max`) across tabs. Nothing sets its own measure.
+**The One Measure Rule.** One line length for text (`--measure`), one column width beside other columns (`--read-max`) and one page width (`--page-max`) across tabs. Nothing sets its own measure. A measure is for lines of text: a container with nothing beside it is not capped to it.
 
 **The One Photo Rule.** An index page may put one photo beside its title, from 60rem up. Below that the photo is dropped, not stacked, so the search field and the list stay near the top.
 
@@ -394,7 +394,8 @@ One ring everywhere: 2px olive, offset 2px. On the masthead the ring is gold.
 ### Do:
 - **Do** start every page with `page-head.html`, and keep the award page head to breadcrumb, title, optional flag, and tabs.
 - **Do** put page-specific facts in the body or the left rail.
-- **Do** cap reading content at `--read-max` and page content at `--page-max`.
+- **Do** cap lines of text at `--measure`, side-by-side columns at `--read-max` and page content at `--page-max`.
+- **Don't** cap a lone content container at a text measure: let it fill the page and cap its paragraphs.
 - **Do** keep olive for the site's own labels, links and current state, and near-black for official wording.
 - **Don't** add a Guide link at rest on a requirement. The dock's Guide button, shown for the selected requirement, is the one route.
 - **Do** build home and index pages from a search field plus sections of link tiles, with at most one photo beside the title on wide screens.
