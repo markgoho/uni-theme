@@ -399,7 +399,8 @@ One ring everywhere: 2px olive, offset 2px. On the masthead the ring is gold.
 - **Do** keep olive for the site's own labels, links and current state, and near-black for official wording.
 - **Don't** add a Guide link at rest on a requirement. The dock's Guide button, shown for the selected requirement, is the one route.
 - **Do** build home and index pages from a search field plus sections of link tiles, with at most one photo beside the title on wide screens.
-- **Do** keep the sticky current-requirement panel on the guide at wide widths.
+- **Do** keep the sticky current-requirement panel on the guide at wide widths. An audience guide (one written for adults) quotes each requirement inline instead, and may drop the panel.
+- **Do** end the last page of a guide with a way on: its Next slot leads back to the first page.
 - **Do** make controls, tabs, rows and tiles at least 2.75rem tall, and show the 2px focus ring.
 - **Do** use the public tokens and classes in `CONTRACT.md`; renaming one is a breaking change for both sites.
 - **Do** check every change on both sites, in both themes, at phone and desktop widths.
