@@ -680,7 +680,8 @@ html.theme-v2:not([data-js]) .req-card:has(> .req-card__panel > .req-card__heade
 }
 
 .theme-v2 .req-card:is(:hover, [data-selected]):not(:has(.req-child:hover)) :is(.req-card__text, .req-card__title--verbatim) .req-verb,
-.theme-v2 .req-child:is(:hover, :focus-visible, [data-selected]):not(:has(.req-child:hover)) > .req-child__body > :is(.req-child__text, .req-child__title-row > .req-child__title--verbatim) .req-verb {
+.theme-v2 .req-child:is(:hover, :focus-visible, [data-selected]):not(:has(.req-child:hover)) > .req-child__body > .req-child__text .req-verb,
+.theme-v2 .req-child:is(:hover, :focus-visible, [data-selected]):not(:has(.req-child:hover)) > .req-child__body > .req-child__title-row > .req-child__title--verbatim .req-verb {
   color: var(--verb-accent);
 }
 
