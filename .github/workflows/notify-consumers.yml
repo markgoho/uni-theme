@@ -94,6 +94,10 @@ jobs:
           grep -q '<ol class="req-text-list">' public/index.html
           grep -q 'id="fn-1"' public/index.html
           grep -q 'id="fn-2"' public/index.html
+          # An option label with no period before "Do ALL" is still split off:
+          # shown as the heading, kept whole in data-lead (text/lead-strip.html).
+          grep -q 'data-lead="Option C—Sheep"' public/index.html
+          grep -q '>Option C—Sheep</h4' public/index.html
 
       - name: Assert Markdown twins are clean
         working-directory: exampleSite

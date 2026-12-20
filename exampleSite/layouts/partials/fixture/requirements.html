@@ -62,7 +62,11 @@
 }}
 {{/* $optionsNode covers the Markdown twin's named-option, pill, title
   and resources paths (uni-theme#38): a "Choose 1" group whose children
-  are slug-pathed options, one of which nests a further level. */}}
+  are slug-pathed options, one of which nests a further level.
+  2.beef-cattle and 2.sheep open with an option label (2.sheep with no
+  period before "Do ALL"): the label shows as the heading, the body
+  keeps the rest, data-lead keeps the label. 2.goats has a hidden
+  heading and a pill: the pill floats onto the text's first line. */}}
 {{ $optionsNode := dict
   "path" "2"
   "marker" "2"
@@ -77,6 +81,10 @@
     (dict "path" "2.beef-cattle" "marker" "beef-cattle" "content_name" "Fixture Badge" "title" "" "text" "Option A—Beef Cattle. Do ALL of the following:" "pill" (dict "type" "all")
       "children" (slice (dict "path" "2.beef-cattle.a" "marker" "a." "content_name" "Fixture Badge" "title" "" "text" "Visit a beef cattle farm.")))
     (dict "path" "2.dairy" "marker" "dairy" "content_name" "Fixture Badge" "title" "" "text" "Option B—Dairy Cattle. Visit a dairy farm.")
+    (dict "path" "2.sheep" "marker" "sheep" "content_name" "Fixture Badge" "title" "" "text" "Option C—Sheep Do ALL of the following:" "pill" (dict "type" "all")
+      "children" (slice (dict "path" "2.sheep.a" "marker" "a." "content_name" "Fixture Badge" "title" "" "text" "Visit a sheep farm.")))
+    (dict "path" "2.goats" "marker" "goats" "content_name" "Fixture Badge" "title" "" "text" "Option D: This longer option is content, not a label. It names no heading of its own, so its heading renders hidden." "pill" (dict "type" "all")
+      "children" (slice (dict "path" "2.goats.a" "marker" "a." "content_name" "Fixture Badge" "title" "" "text" "Visit a goat farm.")))
   )
 }}
 {{ return (dict
