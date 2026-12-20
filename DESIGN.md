@@ -245,7 +245,7 @@ A neutral gray-green ground with one olive accent, a single gold line, and two q
 
 ### Secondary
 - **Trail Gold** (`gold`): the 3px line under the masthead, focus rings on the masthead (olive does not show on olive), the active masthead link's underline, and the text selection color in dark. It has the same value in both themes.
-- **Gold Tint** (`amber-container` with `on-amber-container`): the flag beside a title ("Eagle required"), "be prepared" callouts, and text selection in light.
+- **Gold Tint** (`amber-container` with `on-amber-container`): the flag beside a title ("Eagle required", "For counselors"), "be prepared" callouts, text selection in light, and the page list of a guide written for adults (a counselor or leader guide), with its heading's icon box.
 
 ### Tertiary
 - **Safety Red** (`error`, `error-container`): safety callouts only, as the icon and title color on a pale tint.
@@ -365,7 +365,7 @@ A white field with a 1.5px strong hairline and 12px corners, holding a search ic
 A white tile per requirement (`req-card.html`), 0.75rem apart. The olive number hangs in the tile's left gutter like a numbered list, and the olive label sits beside it. The official text follows in near-black. Sub-requirements are plain rows with an olive letter; hover fills the row gray, and the selected row is olive tint. Each requirement with its own guide page ends in a visible Guide link (`req-guide-link.html`): olive underlined text with an arrow, not a button, with a 44px hit area. Selecting a requirement shows Copy and Guide buttons inside it (`req-dock.html`). On a phone the number sits beside the heading and the text runs the full tile width.
 
 ### Jump list and rail
-A numbered list of requirements in the left rail (`req-jump.html`): each item is a 44px row with a circled number. Hover fills it sunken gray. The current item is white with an inset hairline, deep-olive 700 text, and a filled olive circle. Under it sit the key (`req-key.html`: "Green headings are our short labels...") and the count, date and official links (`req-rail-meta.html`). The guide's page list uses the same rows with a letter or number marker, under muted group titles.
+A numbered list of requirements in the left rail (`req-jump.html`): each item is a 44px row with a circled number. Hover fills it sunken gray. The current item is white with an inset hairline, deep-olive 700 text, and a filled olive circle. Under it sit the key (`req-key.html`: "Green headings are our short labels...") and the count, date and official links (`req-rail-meta.html`). The guide's page list uses the same rows with a letter or number marker, under muted group titles. A guide written for adults puts that list on a gold tint with 12px corners, headed by an icon box and two lines naming who it is for ("Counselor guide / For merit badge counselors"), and flags every page title with the same tag; hover fills a row with the full Gold Tint. It is how an adult page tells itself apart from the Scout's guide without a second accent.
 
 ### Guide article tile
 One white tile holding the article at the reading width (`guide.html`, `prose-page.html`), with 2.25rem by 2.5rem padding (1rem on a phone). Headings are near-black 700. Inside it:
