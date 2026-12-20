@@ -7,12 +7,12 @@
 
   Returns: dict {nodes, footnotes}.
 */}}
-{{ $htmlChipChild := dict
+{{ $htmlChild := dict
   "path" "1.a.i"
   "marker" "i"
   "content_name" "Fixture Badge"
   "title" ""
-  "text" "A short chip claim.<sup id=\"fnref-2\"><a href=\"#fn-2\">2</a></sup>"
+  "text" "A short child claim.<sup id=\"fnref-2\"><a href=\"#fn-2\">2</a></sup>"
   "text_format" "html"
 }}
 {{ $htmlNode := dict
@@ -22,8 +22,7 @@
   "title" ""
   "text" "This claim needs a citation.<sup id=\"fnref-1\"><a href=\"#fn-1\">1</a>, <a href=\"#fn-2\">2</a></sup> See <a href=\"/plain/\">the plain page</a>. Supporting details:<ul><li>Item one</li><li>Item two</li></ul>"
   "text_format" "html"
-  "children" (slice $htmlChipChild)
-  "variant" "chips"
+  "children" (slice $htmlChild)
 }}
 {{ $markdownNode := dict
   "path" "1.b"

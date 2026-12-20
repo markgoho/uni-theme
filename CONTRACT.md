@@ -122,7 +122,7 @@ say `drg`/`merit-badge` (renaming the files themselves would break
   `drg-blocks.css`'s interactive chrome.
 - `merit-badge-requirements.css` — the plain requirements-page shell:
   `.req-page`/`.req-main`/`.req-sidebar`(`-wrap`), the requirement-tree card family
-  `.req-card`/`.req-child`(`-item`)/`.req-children` (`--chips`/`--options`/
+  `.req-card`/`.req-child`(`-item`)/`.req-children` (`--options`/
   `--rail` variants), `.req-dock`, `.req-pill`, `.req-timeline`,
   `.req-toast`, `.req-guide-lookup`, `.req-text-list` (a node's structured
   `list`, see "Text utilities"), `.req-footnotes`(`__heading`/`__list`/
@@ -143,7 +143,8 @@ just skips the call (`typeof pirsch !== "undefined"` guard).
 
 `layouts/partials/req-card.html` (depth-1), `req-child-item.html`
 (depth ≥2, recursive), `req-children.html` (dispatches a group of
-children to the `rail`/`chips`/`options` variant it's told to use),
+children to the `rail`/`options` variant it's told to use, and fails
+the build on any other value),
 `req-text.html`, and `req-pill.html` render the full `.req-card`/
 `.req-child` markup `deep-link.ts` and `merit-badge-requirements.css`
 depend on. A consumer maps its own data into a **node dict** and calls
@@ -168,7 +169,8 @@ list          - {type: "ul"|"ol", items: [string, ...]}, renders
                 after this node's own text, inside the same text
                 element -- see "Text utilities" below            (optional)
 children      - [node, ...], same shape, recursive              (optional)
-variant       - "rail" | "chips" | "options", default "rail"    (optional)
+variant       - "rail" | "options", default "rail"; anything else
+                is a build error                                (optional)
 ring          - bool, options-variant marker-as-ring; default true (optional)
 transition_num       - bool, number bubble carries a view-transition-name (optional, default false)
 text_transition_key  - override the text block's transition key, default this node's own path-derived key (optional)
@@ -183,7 +185,7 @@ derived title and whether every sibling in it resolved one;
 done before it builds the node dict — see `mbu`'s ADR 0002 and
 `scouting-university`'s ADR 0005/0006/0008 for why that split holds.
 **`variant` is never computed inside the theme.** A heuristic over
-group content (e.g. "children are all short leaves → chips") belongs to
+group content (e.g. "select mode → options") belongs to
 whichever consumer's data it was derived from; auto-applying one
 consumer's heuristic to another's data is exactly the kind of silent
 behavior change this split exists to prevent.
@@ -222,16 +224,6 @@ while keeping `node.title` populated for other surfaces (search
 results, landing-page previews, a future guide page) that read it
 separately from this render path.
 
-**Chips never promote.** A chip's marker and text sit directly under its
-`<li>` with no `.req-child__body`/`.req-card__panel` wrapper (see below)
-— `req-child-item.html`'s chips branch always renders the hidden-heading
-shape regardless of what `text/heading-for.html` returned, since a chip
-is already a short single-sentence label by construction (the exact
-condition that triggers promotion elsewhere) and has nowhere else for
-promoted text to go. `node.list` is not supported on chips for the same
-reason — a chip's text renders inline inside its `<li>`, with no
-element a block-level list could legally nest inside.
-
 **`node.list` and promotion.** Stripping a trailing list out of
 `node.text` can leave a short remaining sentence that would otherwise
 promote into the heading (e.g. "Demonstrate first aid for the
@@ -268,9 +260,7 @@ must match it exactly:
   when there is none — the dock's guide button hides itself on
   `href=""`.
 - **Body scope**: `:scope > .req-card__panel` (depth 1) or `:scope >
-  .req-child__body` (nested). **Chips have neither** — `deep-link.ts`
-  falls back to reading `:scope > .req-child__text` directly off the
-  `<li>` when no scope wrapper is found.
+  .req-child__body` (nested). Every requirement has one.
 - **Title**: `:scope > .req-card__header .req-card__title` (depth 1) /
   `:scope > .req-child__title-row > .req-child__title` (nested).
 - **Text**: `:scope > .req-card__text` / `:scope > .req-child__text`.
@@ -767,8 +757,8 @@ decode and raw output would otherwise double-escape). Params: `text`,
 
 `partials/text/render.html` renders text as safe HTML: `markdownify` for
 `"markdown"`, `safeHTML` for `"html"`. Params: `text`, `text_format`
-(required). Returns safe HTML. `req-text.html`, `req-child-item.html`'s
-chips variant, and `req-footnotes.html` all call this for their final
+(required). Returns safe HTML. `req-text.html` and `req-footnotes.html`
+both call this for their final
 output, rather than each branching on `text_format` itself.
 
 `req-text.html` additionally takes an optional `list` param —
@@ -808,8 +798,8 @@ this repo, see its `go.mod`) whose fixture nodes live in
 `layouts/partials/fixture/requirements.html` (shared by `index.html` and
 its Markdown twin `index.md`). It renders one `req-card.html` fixture
 per `text_format` value, with representative `<sup>`/`<ul>` content in
-the `"html"` fixture (both a `req-text.html` node and a chips-variant
-child, covering `text/render.html`'s two call sites), plus a `node.list`
+the `"html"` fixture (a card and its child, so `text_format` threads
+through both `req-card.html` and `req-child-item.html`), plus a `node.list`
 fixture (one promoted, one not) and a `req-footnotes.html` call whose
 markers resolve the fixture's own `<sup>` links. The
 `build-fixture` job in `.github/workflows/notify-consumers.yml` builds
@@ -970,7 +960,7 @@ Pagefind's sub-result excerpt begins with the heading's own text, so a
 requirement whose heading comes from `partials/text/lead-sentence.html`
 would otherwise render its title twice over. `search.ts` strips a leading
 repeat of the title from the excerpt. When a requirement's whole body
-*is* its lead sentence (a short, single-sentence "chip" requirement) both
+*is* its lead sentence (a short, single-sentence requirement) both
 repeats strip away to nothing; rather than showing no excerpt at all,
 `search.ts` falls back to leaving one repeat standing, so the match stays
 visible. A tile whose excerpt is still empty after that (a grouping
