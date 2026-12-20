@@ -78,7 +78,10 @@
 
   {{ $words := split $leadText " " }}
   {{ $firstWord := lower (index $words 0) }}
-  {{ $verbs := slice "do" "tell" "explain" "show" "describe" "list" "name" "discuss" "identify" "demonstrate" "find" "take" "make" "select" "choose" "visit" "prepare" "present" "complete" "outline" "interview" "review" "read" "go" "give" "keep" "write" "build" "create" "design" "conduct" "collect" "inspect" "develop" "plan" "render" "mount" "solder" "carve" "sew" "cook" "weld" }}
+  {{/* A task sentence ("Run a virus scan.") is never a label, however
+    short -- the shared action-verb list, plus "do". */}}
+  {{ $verbs := slice "do" }}
+  {{ range partial "text/action-verbs.html" . }}{{ $verbs = $verbs | append (lower .) }}{{ end }}
   {{ $isVerb := in $verbs $firstWord }}
   {{ $isOption := strings.HasPrefix $leadLower "option" }}
   {{ $isShortLabel := and (le (len $words) 4) (not $isVerb) }}
