@@ -98,6 +98,18 @@ jobs:
           # shown as the heading, kept whole in data-lead (text/lead-strip.html).
           grep -q 'data-lead="Option C—Sheep"' public/index.html
           grep -q '>Option C—Sheep</h4' public/index.html
+          # Verb emphasis: an uppercase "; OR" joiner and a comma series
+          # (text/emphasize-verbs.html).
+          grep -q '; OR <strong class="req-verb">identify</strong> one reptile' public/index.html
+          grep -q '<strong class="req-verb">Collect</strong>, <strong class="req-verb">mount</strong>, and <strong class="req-verb">label</strong> six' public/index.html
+          # "U.S." and "1.5" end no sentence: the one sentence is promoted
+          # whole, and no "Duathlon (run 1." label is stripped.
+          grep -q '>A U.S. savings bond</h4' public/index.html
+          grep -q '>Duathlon (run 1.5 km, bike 3 km' public/index.html
+          if grep -q 'data-lead="Duathlon' public/index.html; then
+            echo "::error::a decimal point was read as a sentence end -- see text/lead-strip.html"
+            exit 1
+          fi
 
       - name: Assert Markdown twins are clean
         working-directory: exampleSite

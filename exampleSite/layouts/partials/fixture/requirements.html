@@ -87,8 +87,34 @@
       "children" (slice (dict "path" "2.goats.a" "marker" "a." "content_name" "Fixture Badge" "title" "" "text" "Visit a goat farm.")))
   )
 }}
+{{/* $textCasesNode: verb emphasis and lead-sentence edge cases.
+  3.a: an uppercase "; OR" joiner (text/emphasize-verbs.html rule 3a).
+  3.b: a comma series after a highlighted verb (rule 3b).
+  3.c: "U.S." ends no sentence (text/is-abbrev.html), so the one
+  sentence is promoted to the heading, not cut to "A U".
+  3.d: a decimal point ends no label (text/lead-strip.html): nothing is
+  stripped from "Duathlon (run 1.5 km ...)".
+  3.e: a visible heading long enough to wrap, with a pill: the pill
+  flows after its last word (merit-badge-requirements.css). */}}
+{{ $textCasesNode := dict
+  "path" "3"
+  "marker" "3"
+  "content_name" "Fixture Badge"
+  "title" "Text cases"
+  "text" "Do ALL of the following:"
+  "text_format" "markdown"
+  "pill" (dict "type" "all")
+  "children" (slice
+    (dict "path" "3.a" "marker" "a." "content_name" "Fixture Badge" "title" "" "text" "Recognize one species of toad by voice; OR identify one reptile by its eggs.")
+    (dict "path" "3.b" "marker" "b." "content_name" "Fixture Badge" "title" "" "text" "Collect, mount, and label six shells.")
+    (dict "path" "3.c" "marker" "c." "content_name" "Fixture Badge" "title" "" "text" "A U.S. savings bond")
+    (dict "path" "3.d" "marker" "d." "content_name" "Fixture Badge" "title" "Duathlon Simulation" "text" "Duathlon (run 1.5 km, bike 3 km, and run 0.75 km)")
+    (dict "path" "3.e" "marker" "e." "content_name" "Fixture Badge" "title" "" "text" "Using a recurve bow or longbow and arrows with a finger release, shoot a single round of ONE of the following:" "pill" (dict "type" "select" "count" 1)
+      "children" (slice (dict "path" "3.e.1" "marker" "1" "content_name" "Fixture Badge" "title" "" "text" "An indoor round.")))
+  )
+}}
 {{ return (dict
-  "nodes" (slice $htmlNode $markdownNode $listNode $promotedListNode $textlessListNode $optionsNode)
+  "nodes" (slice $htmlNode $markdownNode $listNode $promotedListNode $textlessListNode $optionsNode $textCasesNode)
   "footnotes" (slice
     (dict "marker" "1" "text" "A fixture footnote definition." "text_format" "markdown")
     (dict "marker" "2" "text" "Another fixture footnote, with a nested list.<ul><li>Sub point</li></ul>" "text_format" "html")
