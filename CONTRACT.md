@@ -203,9 +203,17 @@ a heading always renders and always carries `id="{path}"` on an actual
   there, and rendering it hidden instead would double the one sentence
   in `deep-link.ts`'s copy-text paste (title line + body line, same
   sentence twice).
+- `title` empty, `text` opens with a label (`text/lead-strip.html`:
+  "Birds. Do ALL of the following:", "Option B—Compound Bow Do ALL of
+  the following:") → the label renders **visibly** as the heading, like
+  a curated title; `req-text.html` strips the same label from the body
+  and keeps it in `data-lead`. Both partials ask `text/lead-strip.html`,
+  so a stripped label is always the one shown.
 - `title` empty, `text` longer/multi-sentence → a derived lead sentence
   renders as a **visually-hidden** heading; the full text renders
-  visibly in a separate text block.
+  visibly in a separate text block. When a child node has a pill, the
+  title row dissolves and the pill floats to the end of the text's
+  first line (CSS only), so it never sits alone above the text.
 - `title` and `text` both empty (a bare group stem) → `"Requirement
   {path}"`, hidden.
 
@@ -286,7 +294,9 @@ hidden. `req-text.html`'s title-echo stripping only ever runs against a
 CURATED title (`node.title`, never `text/heading-for.html`'s `display`)
 for exactly this reason — stripping against a derived title would delete
 the requirement's own opening words from the only place they're visibly
-shown.
+shown. A label stripped with no curated title is shown as the heading
+instead (see the empty-title-slot policy), and nothing is stripped when
+`hideReqChildTitles` hides the heading.
 
 ### The Pagefind non-blank-heading invariant
 
