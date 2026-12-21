@@ -416,13 +416,18 @@ text from `.Inner`. When `.Inner` is empty (self-closed
 `{{< drg/requirement number="1a" />}}`), it asks the
 `drg/requirement-source.html` hook instead. Params (dict): `page`,
 `number`, `req_path` (the shortcode's optional `req_path` param, `""`
-when not given). Returns the requirement's text or `""`. The theme
+when not given), `children` (bool, the shortcode's `children="true"`:
+append the requirement's subrequirements, as Markdown, so one quote
+shows a parent and its list). Returns the requirement's text or `""`. The theme
 default returns `""`, so an empty `requirement` renders nothing, as
 before. mbu overrides it to read `hugo.Data "merit-badges" <badge slug>`
 by path, so its guides quote requirements by number and never keep a
 copy of the text. Non-empty `.Inner` always wins, as an explicit
 override (curated option labels). The resolved text gets the same
 lead-sentence trimming and `text_format` handling as `.Inner`.
+`inherited-requirement` with neither `topic` nor `.Inner` asks the same
+hook (`children` false) for its topic, so a self-closed one keeps no
+copy of either text.
 
 `layouts/_default/guide.html` and `guide-print.html` are the page
 shells for a `layout: guide`/`layout: guide-print` page. They live
