@@ -411,6 +411,19 @@ inherited-requirement:
 needs no change and mbu needs no local copy of the shortcode. The
 lookup stays in the consumer, per the node-dict split above.
 
+**`requirement` text from a consumer hook.** `requirement` takes its
+text from `.Inner`. When `.Inner` is empty (self-closed
+`{{< drg/requirement number="1a" />}}`), it asks the
+`drg/requirement-source.html` hook instead. Params (dict): `page`,
+`number`, `req_path` (the shortcode's optional `req_path` param, `""`
+when not given). Returns the requirement's text or `""`. The theme
+default returns `""`, so an empty `requirement` renders nothing, as
+before. mbu overrides it to read `hugo.Data "merit-badges" <badge slug>`
+by path, so its guides quote requirements by number and never keep a
+copy of the text. Non-empty `.Inner` always wins, as an explicit
+override (curated option labels). The resolved text gets the same
+lead-sentence trimming and `text_format` handling as `.Inner`.
+
 `layouts/_default/guide.html` and `guide-print.html` are the page
 shells for a `layout: guide`/`layout: guide-print` page. They live
 under `_default/`, not a type-specific directory, because a consumer
