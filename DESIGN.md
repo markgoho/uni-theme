@@ -227,7 +227,7 @@ The sites are independent of Scouting America and must not look official. The pa
 
 **Key Characteristics:**
 - One sans family (Figtree) in weights 400 to 800, on a fixed size scale.
-- One accent (olive). Gold appears as a single 3px line under the masthead.
+- One accent (olive). Gold appears as a single 3px line under the masthead, and as the border of an Eagle-required tile in a mixed list.
 - Flat tiles with a 1px hairline and 12px corners, and no shadow.
 - One page width and one reading-column width on every page.
 - Controls, tabs, rows and tiles are at least 2.75rem (44px) tall.
@@ -261,7 +261,7 @@ A neutral gray-green ground with one olive accent, a single gold line, and two q
 ### Named Rules
 **The Olive Is Ours Rule.** Olive text is the site's own voice: labels, links, and the current item. Scouting America's wording is never olive.
 
-**The One Gold Line Rule.** Gold is one 3px line under the masthead, plus the focus ring and active underline on that same bar. It is never a heading color or a border on content, and its only fill is the text selection highlight in dark.
+**The One Gold Line Rule.** Gold is one 3px line under the masthead, plus the focus ring and active underline on that same bar. It is never a heading color, and its only fill is the text selection highlight in dark. The one exception on content is the border of a link tile set apart in a mixed list (Eagle-required badges among all badges), always with the reason in the tile's muted line.
 
 **The Not Official Rule.** Never Scouting America's red, white and blue as a color scheme. There is no blue anywhere, and red appears only as the status color on safety callouts, never as a brand color.
 
@@ -356,7 +356,7 @@ Overview, Requirements, Guide (`award-tabs.html`); a tab appears only when its p
 - **On the masthead:** see Masthead.
 
 ### Link tile
-One row of an index (`link-tile.html`): the whole tile is a link, at least 4rem tall, with a 2.5rem olive-tint icon box (a duotone icon or a step number), a 700 name, one muted line, and a chevron. Hover turns the border and the chevron olive.
+One row of an index (`link-tile.html`): the whole tile is a link, at least 4rem tall, with a 2.5rem olive-tint icon box (a duotone icon or a step number), a 700 name, one muted line, and a chevron. Hover turns the border and the chevron olive. With `gold`, a tile set apart in a mixed list has a 2px gold border; don't use it where every tile would have it.
 
 ### Search field
 A white field with a 1.5px strong hairline and 12px corners, holding a search icon, the input (1.125rem), and the primary Search button. Focus turns the border olive and adds the 2px focus ring. When a page head has a search field, the masthead's search link is hidden. Below 30rem the icon is dropped to leave room for the placeholder.
