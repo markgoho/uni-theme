@@ -31,7 +31,9 @@
   {{ $level := $ctx.level }}
   {{ if $target }}
     {{ $title := replaceRE `^(Req|Requirement) [0-9A-Za-z]+([–-][0-9A-Za-z]+)? — ` "" $target.Title }}
-    {{ $marker := cond (gt (len $segment) 4) "" $prefix }}
+    {{/* A letter, a number or a roman numeral marks a list; anything else
+      is an option's slug. */}}
+    {{ $marker := cond (gt (len (findRE `(?i)^([a-z]|[0-9]+|[ivx]+)$` $segment)) 0) $prefix "" }}
     {{ if findRE `^[0-9]+$` $marker }}{{ $marker = printf "%s." $marker }}{{ end }}
     {{ $items = $items | append (dict "title" $title "page_title" $title "url" $target.RelPermalink "marker" $marker "level" $level) }}
     {{ $level = add $level 1 }}
