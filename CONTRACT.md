@@ -460,10 +460,18 @@ Params:
 ```
 page       - the current guide Page (resolves the "active" nav item)
 guide_nav  - [{group_title, items: [{title, url}]}, ...]
+worksheets - [{title, url}], the guide's `layout: printable` pages;
+             optional, listed last under "Worksheets"
 print_page - the "print complete guide" Page, nil renders no item
 audience   - {title, note, icon} for a guide written for adults, nil for
              a Scout's guide: heads the list and names the phone control
 ```
+
+Pass `guide_nav` and `worksheets` from `drg/resolve-nav.html`. For badge
+data, it lists every page of the guide. An item below its group's own
+items has two more keys: `level` (2 under a numbered requirement, 3 or
+more below a lettered one) and `marker`. The sidebar folds level 3 and
+deeper under the lettered row, open when it holds the current page.
 
 ### Audience guides
 
