@@ -1251,10 +1251,6 @@ html:has(.req-dock-stack) {
   transition-delay: 0.18s;
 }
 
-.req-dock[data-for] > :nth-child(5) {
-  transition-delay: 0.22s;
-}
-
 /* Identifying the requirement is the one thing a shared bar must do that
    a per-item toolbar never needed to -- so the number leads, and it is
    the only text here. The title isn't repeated: read against a
@@ -1295,9 +1291,8 @@ html:has(.req-dock-stack) {
 }
 
 /* Not every requirement has a guide, so the link hides itself rather than
-   being added and removed. "Report" waits for feedback.ts. */
-.req-dock__btn[href=""],
-.req-dock__btn[hidden] {
+   being added and removed. */
+.req-dock__btn[href=""] {
   display: none;
 }
 

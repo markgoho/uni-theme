@@ -76,12 +76,5 @@
     <button type="button" class="req-dock__btn copy-text-btn" id="req-dock-text">
       {{ partial "icon.html" (dict "name" "copy") }}<span>Copy text</span>
     </button>
-    {{ with site.Params.theme.feedback }}
-      {{ if .endpoint }}
-        <button type="button" class="req-dock__btn" id="req-dock-report" data-feedback-open hidden>
-          {{ partial "icon.html" (dict "name" "flag") }}<span>Report</span>
-        </button>
-      {{ end }}
-    {{ end }}
   </div>
 </div>

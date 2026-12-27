@@ -4,9 +4,9 @@
   form"). baseof.html renders it on every page of a site that sets
   params.theme.feedback.endpoint, and nothing on one that does not.
 
-  Any [data-feedback-open] button opens it (assets/ts/feedback.ts). Those
-  buttons are authored `hidden` and the script shows them, because the
-  form cannot be sent without script.
+  Any [data-feedback-open] button opens it (assets/ts/feedback.ts): the
+  one in page-head.html and the one in the footer. The form cannot be
+  sent without script, so neither shows without it.
 
   A page for adults also asks for an email address: one with
   `params.audience` (a leader or counselor guide) or `feedbackReply: true`
