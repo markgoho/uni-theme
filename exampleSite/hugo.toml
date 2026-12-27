@@ -4,6 +4,9 @@ title = "uni-theme fixture site"
 [params.theme]
   tagline = "A fixture site for uni-theme partials."
 
+[params.theme.feedback]
+  endpoint = "/api/feedback"
+
 [module]
 [[module.imports]]
 path = "github.com/markgoho/uni-theme"

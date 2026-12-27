@@ -559,6 +559,24 @@ render and function correctly.
 There is no `errorf` validation on these params; a consumer that omits a
 required one (e.g. `siteTitle`) gets an empty render, not a build error.
 
+### Feedback form
+
+`[params.theme.feedback]` `endpoint` turns on the feedback form
+(`partials/feedback.html`, `assets/ts/feedback.ts`). Without it, nothing
+renders. With it, every page that uses `baseof.html` has the form, a
+button for it in the footer, and a "Report" button in the requirement
+dock that names the selected requirement.
+
+The form posts JSON to `endpoint`, on the same origin: `kind`
+(`"problem"`, `"confusing"` or `"idea"`), `message`, `page` (the path),
+`requirement` (a Requirement Path or `""`), `email` (only where asked)
+and `website` (a trap: a person leaves it empty). Any 2xx is a success,
+and 429 says to wait. Anything else keeps the reader's text and says it
+was not sent.
+
+An email address is asked for only on a page for adults: one with
+`audience`, or with `feedbackReply: true` in its front matter.
+
 ### Logo override
 
 The logo renders via `partials/theme/logo.html`, which a consumer can

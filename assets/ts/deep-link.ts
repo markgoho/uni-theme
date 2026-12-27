@@ -236,7 +236,9 @@ function pointDockAt(el: HTMLElement): void {
 ["focusin", "click"].forEach((type) => {
   document.addEventListener(type, (event: Event) => {
     const target = event.target as HTMLElement;
-    if (target.closest(".req-dock")) return;
+    // The dock acts on the selection, and so does the feedback form it
+    // opens: using either one keeps it.
+    if (target.closest(".req-dock, dialog")) return;
     const requirement = target.closest<HTMLElement>("[data-anchor]");
     if (requirement) {
       selectRequirement(requirement);

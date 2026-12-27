@@ -962,6 +962,19 @@ html.theme-v2:not([data-js]) .req-card:has(> .req-card__panel > .req-card__heade
     }
   }
 
+  /* With "Report" (params.theme.feedback) there are four buttons, too many
+     for a phone when they start at the text. They end at the requirement's
+     edge there instead, which holds however deep it is nested. */
+  @media (max-width: 30rem) {
+    .theme-v2 .req-dock:has(#req-dock-report) {
+      inset-inline: auto calc(anchor(end) + 0.4rem);
+
+      .req-dock__btn {
+        padding-inline: 0.35rem;
+      }
+    }
+  }
+
   .theme-v2 .req-dock__for {
     display: none;
   }
