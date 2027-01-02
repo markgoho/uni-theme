@@ -265,8 +265,11 @@ CSS manifest):
   `<del>` and `<ins>`), `__children`. The row shape is in the partial's
   header comment.
 
-The consumer keeps the earlier editions and computes the comparison; the
-theme only renders them. The latest edition stays at the award's own
+The consumer keeps the earlier editions. Its build script compares two with
+`assets/ts/requirement-diff.ts` (imported from `hugo/_vendor`, never sent to
+the browser), writes the `toPageRows` result to its data, and maps that with
+`partials/req-change-rows.html`. `text/requirement-number.html` prints a path
+as people write it ("4b(1)"). The latest edition stays at the award's own
 requirements URL. An earlier edition's page sets `canonical_override` to it.
 
 ### The `deep-link.ts` markup contract
