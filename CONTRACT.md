@@ -403,6 +403,16 @@ inherited-requirement:
   req_path     - optional, passed to the hook.
 ```
 
+**`drg/badge-data.html` hook.** Params: the badge slug. Returns the badge
+data that `drg/derive-nav.html` builds a guide's page list from, or `""`.
+The default is `hugo.Data "merit-badges" <slug>`. Override it when a guide
+still covers an earlier edition of the requirements than the site's
+current data.
+
+**`drg/print-notice.html` hook.** Params: the guide section Page. Markup for
+a notice under the title of the guide's print version (`guide-print.html`).
+Empty by default.
+
 **`drg/parent-text.html` hook.** Params (dict): `page`, `number`,
 `req_path`. Returns the parent's text or `""`. The theme default returns
 `""` (the topic then shows alone). A consumer whose content omits
