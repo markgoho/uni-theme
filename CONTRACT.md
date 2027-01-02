@@ -251,26 +251,28 @@ call the same helper so its keys agree with the requirements page's.
 
 ### Editions of the requirements
 
-Two partials, both with `css/components/req-versions.css` (in the critical
-CSS manifest):
+All with `css/components/req-versions.css` (in the critical CSS manifest):
 
-- `partials/req-versions.html` — the switch between editions at the top of a
-  requirements page: `.req-versions`, `__nav`, `__list`, `__link`, `__note`,
-  `__compare`, `__text`. Each edition is a page with its own URL; the switch
-  is plain links.
-- `partials/req-changes.html` — what changed between two editions, one card
-  per top-level requirement: `.req-changes`, `.req-change`
-  (`--top`/`--same`/`--titled`/`--changed`/`--added`/`--removed`),
-  `__head`, `__number`, `__tag`(`--added`/`--removed`), `__text` (holding
-  `<del>` and `<ins>`), `__children`. The row shape is in the partial's
-  header comment.
+- `partials/req-version-line.html` — one small line at the top of a
+  requirements page that says which edition it shows: `.req-version-line`.
+  It links to `#versions`.
+- `partials/req-versions.html` — the switch between editions, for the end of
+  the page: `.req-versions#versions`, `__title`, `__text`, `__nav`, `__list`,
+  `__link`, `__note`, `__compare`. Each edition is a page with its own URL;
+  the switch is plain links.
+- `partials/req-changes.html` — what changed between two editions, in the
+  requirements page's own `.req-card` tiles. `partials/req-change-summary.html`
+  builds its input, and the jump list's, from the later edition's node dicts
+  and the compared rows. A node's `change` dict (`req-change-nodes.html`)
+  adds `<ins>`/`<del>` marks, a `.req-pill--change` tag, and the earlier
+  wording in `.req-before`. Do not set `change` or `quiet` elsewhere.
 
 The consumer keeps the earlier editions. Its build script compares two with
 `assets/ts/requirement-diff.ts` (imported from `hugo/_vendor`, never sent to
-the browser), writes the `toPageRows` result to its data, and maps that with
-`partials/req-change-rows.html`. `text/requirement-number.html` prints a path
-as people write it ("4b(1)"). The latest edition stays at the award's own
-requirements URL. An earlier edition's page sets `canonical_override` to it.
+the browser) and writes the `toPageRows` result to its data.
+`text/requirement-number.html` prints a path as people write it ("4b(1)").
+The latest edition stays at the award's own requirements URL. An earlier
+edition's page sets `canonical_override` to it.
 
 ### The `deep-link.ts` markup contract
 
