@@ -249,6 +249,26 @@ reimplementing the dots-to-hyphens-plus-digit/letter-boundary pattern
 per call site — a consumer's own landing-page preview partial should
 call the same helper so its keys agree with the requirements page's.
 
+### Editions of the requirements
+
+Two partials, both with `css/components/req-versions.css` (in the critical
+CSS manifest):
+
+- `partials/req-versions.html` — the switch between editions at the top of a
+  requirements page: `.req-versions`, `__nav`, `__list`, `__link`, `__note`,
+  `__compare`, `__text`. Each edition is a page with its own URL; the switch
+  is plain links.
+- `partials/req-changes.html` — what changed between two editions, one card
+  per top-level requirement: `.req-changes`, `.req-change`
+  (`--top`/`--same`/`--titled`/`--changed`/`--added`/`--removed`),
+  `__head`, `__number`, `__tag`(`--added`/`--removed`), `__text` (holding
+  `<del>` and `<ins>`), `__children`. The row shape is in the partial's
+  header comment.
+
+The consumer keeps the earlier editions and computes the comparison; the
+theme only renders them. The latest edition stays at the award's own
+requirements URL. An earlier edition's page sets `canonical_override` to it.
+
 ### The `deep-link.ts` markup contract
 
 `deep-link.ts` selects, dock-targets, and copies text for a requirement
